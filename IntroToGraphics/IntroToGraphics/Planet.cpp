@@ -4,7 +4,7 @@
 #include "Planet.h"
 
 // Planet constructor: initialize member state. Orbital/rotation angles are in degrees.
-Planet::Planet(float radius, float distanceFromSun, float rotationSpeed, Mesh* mesh, Texture* texture, float startAngle, bool hasRings, float ringInner, float ringOuter, float orbitInclination)
+Planet::Planet(float radius, float distanceFromSun, float rotationSpeed, Mesh* mesh, Texture* texture, float startAngle, bool hasRings, float ringInner, float ringOuter, float orbitInclination, float manualRotX, float manualRotY, float manualRotZ)
 	: size(radius),
 	  radius(radius),
 	  distanceFromSun(distanceFromSun),
@@ -62,6 +62,9 @@ void Planet::Draw()
 
     // Apply orbit rotation then translate outward by distanceFromSun.
     glRotatef(orbitAngle, 0.0f, 1.0f, 0.0f);
+	glRotatef(manualRotX, 1.0f, 0.0f, 0.0f); 
+	glRotatef(manualRotY, 0.0f, 1.0f, 0.0f);
+	glRotatef(manualRotZ, 0.0f, 0.0f, 1.0f);
     glTranslatef(distanceFromSun, 0.0f, 0.0f);
 
     // Read modelview to compute approximate world coordinates for this planet (used for tracking)

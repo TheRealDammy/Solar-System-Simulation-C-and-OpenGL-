@@ -388,6 +388,12 @@ void HelloGL::DrawHUD()
 	DrawText(10.0f, glutGet(GLUT_WINDOW_HEIGHT) - 150.0f, speedText);
 	DrawText(10.0f, glutGet(GLUT_WINDOW_HEIGHT) - 170.0f, "Press +/- to adjust simulation speed");
 
+	if (selectedPlanet >= 0)
+	{
+		DrawText(10.0f, glutGet(GLUT_WINDOW_HEIGHT) - 190.0f,
+			"Use I/K: rotate X  J/L: rotate Y  U/O: rotate Z");
+	}
+
 	// Restore state
 	glEnable(GL_DEPTH_TEST);
 	glEnable(GL_LIGHTING);
@@ -434,6 +440,12 @@ void HelloGL::DrawStarfield()
 void HelloGL::Keyboard(unsigned char key, int x, int y)
 {
 	float speed = 2.0f;
+<<<<<<< Updated upstream
+=======
+	float forwardX = cos(camPitch) * sin(camYaw);
+	float forwardZ = -cos(camPitch) * cos(camYaw);
+	float rotSpeed = 5.0f;
+>>>>>>> Stashed changes
 
 	if (key == 'w') camera->MoveForward(speed);
 	if (key == 's') camera->MoveBackward(speed);
@@ -442,6 +454,7 @@ void HelloGL::Keyboard(unsigned char key, int x, int y)
 	if (key == 'q') camera->MoveUp(speed);
 	if (key == 'e') camera->MoveDown(speed);
 	if (key == 't') { trackingMode = !trackingMode; } // toggle tracking
+	
 	if (key == 27) { exit(0); } // ESC exit
 
 	// Number keys 1-8 select planets and enable tracking mode
@@ -462,6 +475,17 @@ void HelloGL::Keyboard(unsigned char key, int x, int y)
 	if (key == '+') simSpeed += 0.5f;
 	if (key == '-') simSpeed -= 0.5f;
 	if (simSpeed < 0.1f) simSpeed = 0.1f;
+
+	// Manual Rotation
+	if (selectedPlanet >= 0 && planets[selectedPlanet] != nullptr)
+	{
+		if (key == 'i') planets[selectedPlanet]->RotateX(rotSpeed);
+		if (key == 'k') planets[selectedPlanet]->RotateX(-rotSpeed);
+		if (key == 'j') planets[selectedPlanet]->RotateY(rotSpeed);
+		if (key == 'l') planets[selectedPlanet]->RotateY(-rotSpeed);
+		if (key == 'u') planets[selectedPlanet]->RotateZ(rotSpeed);
+		if (key == 'o') planets[selectedPlanet]->RotateZ(-rotSpeed);
+	}
 }
 
 // Mouse button handling: left-click drag rotates camera
